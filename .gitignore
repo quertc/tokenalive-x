@@ -13,3 +13,8 @@ wheels/
 *.db
 *.db-shm
 *.db-wal
+
+# Local checker inputs/config
+checker.toml
+twitters.txt
+proxy.txt
