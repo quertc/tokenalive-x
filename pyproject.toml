@@ -1,5 +1,5 @@
 [project]
-name = "twicheck"
+name = "tokenalive-x"
 version = "0.1.0"
 description = "Fast Twitter auth_token checker with sticky proxy management"
 readme = "README.md"
@@ -12,4 +12,4 @@ dependencies = [
 ]
 
 [project.scripts]
-twicheck = "twicheck.cli:main"
+tokenalive-x = "tokenalive_x.cli:main"

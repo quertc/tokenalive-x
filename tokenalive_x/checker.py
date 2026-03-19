@@ -20,7 +20,7 @@ from .db import AccountRow, Database, iso
 from .proxy_pool import ProxyPool
 
 
-LOGGER = logging.getLogger("twicheck")
+LOGGER = logging.getLogger("tokenalive_x")
 
 KNOWN_FINAL_STATUSES = {
     "GOOD",

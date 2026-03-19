@@ -1,81 +1,51 @@
-# twicheck
+# tokenalive-x
 
-Async checker for Twitter/X `auth_token` accounts using `tweepy-self`.
+x(twitter) account checker for `auth_token` lists with sticky proxy management, proxy tracking, controlled retries, and sqlite stats.
 
 ## What it does
 
-- Checks account status with `Client.establish_status()`.
-- `alive = true` only for `GOOD` status.
-- Saves all attempts and final results to SQLite.
-- Works in parallel with configurable concurrency.
-- Supports up to 3 retries for temporary failures.
-- Supports sticky proxy pool from `proxy.txt` with proxy precheck.
+- checks account status via `tweepy-self` (`Client.establish_status()`)
+- treats only `GOOD` as alive
+- runs in parallel with configurable concurrency
+- retries up to 3 times only on temporary/network failures
+- stores runs, attempts, statuses, and proxy observations in sqlite
 
-## Why the checker is safe by default
-
-It explicitly uses:
+## Safety defaults
 
 - `update_account_info_on_startup = false` (no extra startup requests)
-- `wait_on_rate_limit = false` (no built-in long sleep)
-- `auto_relogin = false` (no relogin flow)
-
-So each attempt is a single targeted status request.
+- `wait_on_rate_limit = false` (no long built-in sleeps)
+- `auto_relogin = false` (no relogin side effects)
 
 ## Files
 
-- `checker.toml` - main config
-- `twitters.txt` - input tokens (one token per line)
+- `config.toml` - local config (copy from example)
+- `twitters.txt` - input tokens (one per line)
 - `proxy.txt` - sticky proxy pool (one proxy URL per line)
-- `twicheck.db` - SQLite database with runs, attempts, proxy observations
+- `tokenalive-x.db` - sqlite database
 
-If `twitters.txt` exists and `check_only_file_if_exists = true`, checker processes only tokens from this file.
-If `twitters.txt` does not exist, checker processes all accounts stored in DB.
+if `twitters.txt` exists and `check_only_file_if_exists = true`, checker runs only tokens from file. if `twitters.txt` is absent, checker runs all accounts from DB.
 
 ## Install
 
 ```bash
-pip install -e .
+uv sync
 ```
 
 ## Run
 
 ```bash
-python main.py --config checker.toml
+cp config.example.toml config.toml
+python main.py
 ```
 
 or
 
 ```bash
-twicheck --config checker.toml
+tokenalive-x
 ```
 
-## twitters.txt format
-
-```text
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
-```
-
-## proxy.txt format
-
-```text
-http://user:pass@host:port
-http://user:pass@host:port
-```
-
-## Final statuses
-
-From `tweepy-self`:
+## Status mapping
 
 - `GOOD` -> alive
 - `BAD_TOKEN`, `SUSPENDED`, `LOCKED`, `CONSENT_LOCKED`, `NOT_FOUND` -> not alive
-- `UNKNOWN` -> technical check failure after retries
-
-## Database tables
-
-- `accounts`
-- `runs`
-- `attempts`
-- `check_results`
-- `current_proxy_assignments`
-- `proxy_observations`
+- `UNKNOWN` -> technical failure after retries

@@ -1,5 +1,5 @@
 [app]
-db_path = "twicheck.db"
+db_path = "tokenalive-x.db"
 twitters_file = "twitters.txt"
 proxy_file = "proxy.txt"
 concurrency = 120

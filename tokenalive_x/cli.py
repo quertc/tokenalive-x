@@ -13,8 +13,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "-c",
         "--config",
-        default="checker.toml",
-        help="Path to TOML config (default: checker.toml)",
+        default="config.toml",
+        help="Path to TOML config (default: config.toml)",
     )
     return parser
 

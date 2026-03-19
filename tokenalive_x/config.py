@@ -74,7 +74,7 @@ def load_config(path: str | Path) -> CheckerConfig:
     proxy_raw = _section(data, "proxy")
 
     app = AppConfig(
-        db_path=_as_path(base_dir, str(app_raw.get("db_path", "twicheck.db"))),
+        db_path=_as_path(base_dir, str(app_raw.get("db_path", "tokenalive-x.db"))),
         twitters_file=_as_path(
             base_dir, str(app_raw.get("twitters_file", "twitters.txt"))
         ),

@@ -15,6 +15,6 @@ wheels/
 *.db-wal
 
 # Local checker inputs/config
-checker.toml
+config.toml
 twitters.txt
 proxy.txt

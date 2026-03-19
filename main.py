@@ -1,4 +1,4 @@
-from twicheck.cli import main
+from tokenalive_x.cli import main
 
 
 if __name__ == "__main__":
