@@ -1,0 +1,44 @@
+[app]
+db_path = "twicheck.db"
+twitters_file = "twitters.txt"
+proxy_file = "proxy.txt"
+concurrency = 120
+max_attempts = 3
+log_level = "INFO"
+
+# If twitters.txt exists and this flag is true:
+# only tokens from file are checked.
+# If file does not exist: checker runs all accounts from DB.
+check_only_file_if_exists = true
+
+# Remove processed valid lines from files.
+consume_twitters_file = true
+consume_proxy_file = true
+
+[twitter]
+wait_on_rate_limit = false
+update_account_info_on_startup = false
+auto_relogin = false
+request_timeout_seconds = 12
+
+[proxy]
+# sticky_pool: proxy list from proxy.txt + assignment in DB
+# gateway: one rotating resident gateway from gateway_proxy
+mode = "sticky_pool"
+gateway_proxy = ""
+
+# Fast proxy precheck endpoint, expected JSON with ip/country_code.
+ip_check_url = "https://ipwho.is/"
+precheck_timeout_seconds = 8
+precheck_concurrency = 200
+
+# Revalidate sticky proxy after N minutes.
+revalidate_after_minutes = 120
+max_assign_attempts = 3
+
+# Avoid recently used real IP for different accounts.
+require_unique_real_ip = true
+ip_uniqueness_window_hours = 24
+
+# Empty list means country is not restricted.
+allowed_countries = []
