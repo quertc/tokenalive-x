@@ -13,3 +13,6 @@ dependencies = [
 
 [project.scripts]
 tokenalive-x = "tokenalive_x.cli:main"
+
+[tool.uv]
+prerelease = "allow"
