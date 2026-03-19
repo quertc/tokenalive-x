@@ -11,8 +11,5 @@ dependencies = [
     "tweepy-self>=1.12.0,<2.0.0",
 ]
 
-[project.scripts]
-tokenalive-x = "tokenalive_x.cli:main"
-
 [tool.uv]
 prerelease = "allow"

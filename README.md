@@ -35,13 +35,7 @@ uv sync
 
 ```bash
 cp config.example.toml config.toml
-python main.py
-```
-
-or
-
-```bash
-tokenalive-x
+uv run python main.py
 ```
 
 ## Status mapping
